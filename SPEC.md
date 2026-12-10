@@ -1,45 +1,20 @@
 ---
 id: data-ini-to-json
-title: Data Ini To Json
-stack: python3
+title: A converter from INI files to JSON with typed values
+stack: python
+priority: 3
 status: draft
-description: "A converter from INI files to JSON with typed values"
-acceptance_criteria:
-  - CI is green on main within 2 minutes of a push.
-  - The CLI runs from a clean checkout with python -m data_ini_to_json.cli.
-  - pytest passes locally and in CI.
-  - landing page at landing/index.html for actual software only (never games), a single static file with inline CSS, no build step and no external CDN/fonts/network assets, viewable at /landing/ with python3 -m http.server; it carries the product title, what it is, who it is for, v1-only features, accurate install/run steps from the README, one concrete example and a README link, README.md links to it, and a guard test fails if it is missing or lacks the title or run instructions
+acceptance:
+  - sections map to nested JSON objects and comments/blank lines are ignored
+  - numeric, boolean and null-looking values are emitted with JSON types, everything else stays a string
+  - an `--indent N` flag controls pretty-printing; malformed input exits non-zero with a line-numbered error
+  - `python3 -m pytest` covers section nesting, value typing, indent handling and malformed-input errors
 ---
 
-# Data Ini To Json
+## What it is
 
-## Problem
+A CLI that reads an INI file and writes equivalent JSON: sections become nested objects, and values that look like ints, floats, booleans or null are emitted as typed JSON values instead of strings.
 
-<!-- What problem does this product solve? One or two paragraphs. -->
+## Prove
 
-## Users
-
-<!-- Who uses it, and in what situation? -->
-
-## Scope (v1)
-
-<!-- Bullet the smallest thing that is useful. Nothing aspirational. -->
-
-## Non-goals
-
-<!-- What this product deliberately does not do. -->
-
-## Acceptance criteria
-
-- [ ] CI is green on `main` within 2 minutes of a push.
-- [ ] The CLI runs from a clean checkout:
-      `PYTHONPATH=src python -m data_ini_to_json.cli Tester`
-- [ ] `python -m pytest` passes locally and in CI.
-- [ ] `README.md` explains how to run it.
-- [ ] landing page at landing/index.html (actual software only, never games): single static file, inline CSS, no build or network assets; title, what it is, who it is for, v1-only features, accurate install/run steps, one example, README link; README.md links to it; guard test
-
-Games are excluded from the landing-page criterion; see the factory backlog template for the classification.
-
-## Open questions
-
-<!-- Anything an agent must not guess about. Ask before building. -->
+Prove: `python3 -m pytest` passes; include a README section with usage examples.
